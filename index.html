@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق POS بسيط</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- مكتبة مسح الباركود -->
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🛒 نقطة بيع بسيطة</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="sell">البيع / الفاتورة</button>
+      <button class="tab-btn" data-tab="add">إضافة منتج</button>
+      <button class="tab-btn" data-tab="lookup">استعلام عن سعر</button>
+      <button class="tab-btn" data-tab="inventory">المخزون</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====== تبويب البيع ====== -->
+    <section id="sell" class="tab active">
+      <div class="row">
+        <div class="card">
+          <h2>📷 مسح باركود</h2>
+          <div id="reader-sell" class="reader"></div>
+          <div class="actions">
+            <button id="start-sell" class="btn primary">تشغيل الكاميرا</button>
+            <button id="stop-sell" class="btn" disabled>إيقاف</button>
+          </div>
+          <p class="hint">كل باركود يتم مسحه يضاف للفاتورة</p>
+        </div>
+
+        <div class="card">
+          <h2>🧾 الفاتورة الحالية</h2>
+          <table id="invoice-table">
+            <thead>
+              <tr>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+                <th>×</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="totals">
+            <div>عدد الأصناف: <span id="item-count">0</span></div>
+            <div>الإجمالي الكلي: <strong><span id="grand-total">0.00</span> ر.س</strong></div>
+          </div>
+          <div class="actions">
+            <button id="clear-invoice" class="btn danger">تفريغ الفاتورة</button>
+            <button id="checkout" class="btn success">إنهاء البيع</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== تبويب إضافة منتج ====== -->
+    <section id="add" class="tab">
+      <div class="card">
+        <h2>➕ إضافة منتج جديد</h2>
+        <form id="add-form">
+          <label>الباركود</label>
+          <div class="barcode-input">
+            <input type="text" id="new-barcode" required />
+            <button type="button" id="scan-for-add" class="btn small">📷 مسح</button>
+          </div>
+          <div id="reader-add" class="reader small"></div>
+
+          <label>اسم المنتج</label>
+          <input type="text" id="new-name" required />
+
+          <label>السعر (ر.س)</label>
+          <input type="number" step="0.01" min="0" id="new-price" required />
+
+          <label>الكمية في المخزون (اختياري)</label>
+          <input type="number" min="0" id="new-stock" value="0" />
+
+          <button type="submit" class="btn primary">حفظ المنتج</button>
+          <p id="add-msg" class="msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====== تبويب استعلام ====== -->
+    <section id="lookup" class="tab">
+      <div class="card">
+        <h2>🔍 استعلام عن سعر</h2>
+        <p class="hint">امسح الباركود لمعرفة سعر السلعة فقط (لن تتم إضافتها للفاتورة)</p>
+        <div id="reader-lookup" class="reader"></div>
+        <div class="actions">
+          <button id="start-lookup" class="btn primary">تشغيل الكاميرا</button>
+          <button id="stop-lookup" class="btn" disabled>إيقاف</button>
+        </div>
+        <div id="lookup-result" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- ====== تبويب المخزون ====== -->
+    <section id="inventory" class="tab">
+      <div class="card">
+        <h2>📦 المخزون</h2>
+        <input type="text" id="search" placeholder="ابحث باسم المنتج أو الباركود..." />
+        <table id="inventory-table">
+          <thead>
+            <tr>
+              <th>الباركود</th>
+              <th>الاسم</th>
+              <th>السعر</th>
+              <th>المخزون</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
